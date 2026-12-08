@@ -1,6 +1,3 @@
---Faza 2 projektu:
--- Założenie tabel i wpisanie przykładowych danych 3 pkt 
-
 -- Created by Redgate Data Modeler (https://datamodeler.redgate-platform.com)
 -- Last modification date: 2025-11-09 17:05:17.112
 
@@ -23,10 +20,10 @@ CREATE TABLE Channel (
 );
 
 -- Table: Comment
-CREATE TABLE Comment (
+CREATE TABLE "Comment" (
     id int  NOT NULL,
     Channel_id int  NOT NULL,
-    time timestamp  NOT NULL,
+    "time" timestamp  NOT NULL,
     content varchar(100)  NOT NULL,
     parent_comment_id int  NULL,
     dislikes int  NOT NULL,
@@ -93,7 +90,7 @@ CREATE TABLE Subscribe (
 CREATE TABLE Video (
     id int  NOT NULL,
     title varchar(50)  NOT NULL,
-    Length varchar(10)  NOT NULL,
+    "Length" varchar(10)  NOT NULL,
     Channel_id int  NOT NULL,
     Max_Resolution_id int  NOT NULL,
     CONSTRAINT Video_pk PRIMARY KEY  (id)
@@ -116,17 +113,17 @@ CREATE TABLE channel_management (
 
 -- foreign keys
 -- Reference: Comment_Channel (table: Comment)
-ALTER TABLE Comment ADD CONSTRAINT Comment_Channel
+ALTER TABLE "Comment" ADD CONSTRAINT Comment_Channel
     FOREIGN KEY (Channel_id)
     REFERENCES Channel (id);
 
 -- Reference: Comment_Comment (table: Comment)
-ALTER TABLE Comment ADD CONSTRAINT Comment_Comment
+ALTER TABLE "Comment" ADD CONSTRAINT Comment_Comment
     FOREIGN KEY (parent_comment_id)
-    REFERENCES Comment (id);
+    REFERENCES "Comment" (id);
 
 -- Reference: Comment_Video (table: Comment)
-ALTER TABLE Comment ADD CONSTRAINT Comment_Video
+ALTER TABLE "Comment" ADD CONSTRAINT Comment_Video
     FOREIGN KEY (Video_id)
     REFERENCES Video (id);
 
@@ -207,8 +204,6 @@ ALTER TABLE channel_management ADD CONSTRAINT channel_management_Role
 
 -- End of file.
 
---Powyższy skrypt pochodzi z Vertabelo
-
 INSERT INTO Category_tag (id, name) VALUES (1, 'Gaming');
 INSERT INTO Category_tag (id, name) VALUES (2, 'Music');
 INSERT INTO Category_tag (id, name) VALUES (3, 'Education');
@@ -245,61 +240,61 @@ INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (3
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (4, 'Quantum Physics Explained', '00:32:10', 4, 5);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (5, 'Top 100 Songs 2023', '01:58:22', 5, 4);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (6, 'Japan Travel Guide', '00:38:45', 6, 5);
-INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (7, 'Home Workout Routine', '00:22:30', 7, 3);
-INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (8, 'Funny Animal Compilation', '00:15:18', 8, 4);
+INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (7, 'Home Workout Routine', '00:22:30', 6, 3);
+INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (8, 'Funny Animal Compilation', '00:15:18', 5, 4);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (9, 'Laptop Buying Guide 2023', '00:29:55', 1, 4);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (10, 'Fortnite New Season', '00:36:42', 2, 5);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (11, 'Chocolate Cake Recipe', '00:19:23', 3, 4);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (12, 'Black Holes Explained', '00:28:17', 4, 5);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (13, '80s Music Hits', '01:24:38', 5, 3);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (14, 'Italy Travel Vlog', '00:41:29', 6, 4);
-INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (15, 'Yoga for Beginners', '00:27:10', 7, 3);
-INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (16, 'Try Not To Laugh Challenge', '00:12:45', 8, 4);
-INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (17, 'Funny Office Moments', '00:09:33', 8, 3);
-INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (18, 'Prank Compilation 2023', '00:18:20', 8, 4);
+INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (15, 'Yoga for Beginners', '00:27:10', 3, 3);
+INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (16, 'Try Not To Laugh Challenge', '00:12:45', 2, 4);
+INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (17, 'Funny Office Moments', '00:09:33', 1, 3);
+INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (18, 'Prank Compilation 2023', '00:18:20', 2, 4);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (19, 'Evolution Theory Explained', '00:35:42', 4, 5);
 INSERT INTO Video (id, title, "Length", Channel_id, Max_Resolution_id) VALUES (20, 'Space Exploration History', '00:42:18', 4, 5);
 
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (1, 1);
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (2, 2);
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (3, 5);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (4, 3);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (4, 2);
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (5, 4);
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (6, 3);
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (7, 1);
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (1, 3); 
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (2, 3);  
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (2, 10);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (3, 10); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (2, 5);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (3, 4); 
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (4, 3); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (5, 10);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (6, 7);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (6, 10);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (7, 9); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (8, 10);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (9, 10); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (5, 2);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (6, 5);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (6, 1);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (7, 4); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (8, 3);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (9, 2); 
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (10, 3); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (10, 10);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (11, 10); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (10, 1);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (11, 2); 
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (12, 3);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (13, 10); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (14, 7); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (14, 10); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (15, 9);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (15, 10);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (13, 4); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (14, 5); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (14, 4); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (15, 3);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (15, 1);
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (16, 4); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (16, 8);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (16, 10);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (17, 4); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (17, 8);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (16, 2);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (16, 3);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (17, 5); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (17, 4);
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (18, 4); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (18, 8); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (18, 10); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (18, 2); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (18, 1); 
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (19, 3); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (19, 9);
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (19, 4);
 INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (20, 3);
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (20, 9); 
-INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (20, 10); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (20, 5); 
+INSERT INTO Video_Category (Video_id, Category_tag_id) VALUES (20, 1); 
 
 INSERT INTO "Comment" (id, Channel_id, "time", content, parent_comment_id, dislikes, Video_id) VALUES (1, 1, TIMESTAMP '2023-01-15 10:30:00', 'Great video!', NULL, 2, 1);
 INSERT INTO "Comment" (id, Channel_id, "time", content, parent_comment_id, dislikes, Video_id) VALUES (2, 2, TIMESTAMP '2023-01-16 11:00:00', 'Nice music!', NULL, 0, 2);
@@ -327,8 +322,8 @@ INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES
 INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (3, 2, 3, TIMESTAMP '2023-01-19 15:00:00');
 INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (4, 3, 4, TIMESTAMP '2023-01-20 16:00:00');
 INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (5, 1, 5, TIMESTAMP '2023-01-21 17:00:00');
-INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (3, 2, 2, TIMESTAMP '2023-10-13 17:30:00');
-INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (2, 3, 3, TIMESTAMP '2023-10-13 18:15:00');
+INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (3, 1, 2, TIMESTAMP '2023-10-13 17:30:00');
+INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (2, 5, 3, TIMESTAMP '2023-10-13 18:15:00');
 INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (4, 4, 4, TIMESTAMP '2023-10-14 12:45:00');
 INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (4, 5, 4, TIMESTAMP '2023-10-14 13:20:00');
 INSERT INTO Playlist_Video (Playlist_id, Video_id, added_by, adding_time) VALUES (1, 3, 5, TIMESTAMP '2023-10-15 19:05:00');
@@ -373,14 +368,7 @@ INSERT INTO channel_management (Channel_id, Google_Account_id, Role_ID) VALUES (
 INSERT INTO channel_management (Channel_id, Google_Account_id, Role_ID) VALUES (3, 5, 3);
 
 
-
-
-
-
-
-
-
--- 3 zapytania wybierające dane z jednej tabeli, 
+--Zapytania
 
 --a)wszystkie kanały zaczynające się na 'G/g'
 SELECT name FROM Channel where UPPER(name) LIKE 'G%';
@@ -397,7 +385,7 @@ SELECT * FROM Google_Account WHERE EXTRACT(YEAR FROM join_date) < 2020;
 --SELECT * from Video WHERE (TO_NUMBER(SUBSTR("Length",1,2))*60+TO_NUMBER(SUBSTR("Length",4,2)) > 30;
 SELECT *FROM Video WHERE "Length" > '00:30:00';
 
---1. 3 zapytania ze złączeniami,
+
 --a) nazwa kanału i tytuły jego filmów (złączenie Channel z Video)
 SELECT ch.name, v.title from Channel ch JOIN Video v on ch.id=v.Channel_id;
 --b)komentarze wraz z nazwą kanału który je napisał i tytułem filmu (Comment, Channel, Video)
@@ -405,7 +393,7 @@ SELECT c.id,c.content, ch.name, v.title from "Comment" c join Channel ch on ch.i
 --c)playlisty wraz z nazwą właściciela (Playlist, Google_Account)
 SELECT p.id,p.name, ga.name from Playlist p Join Google_Account ga on ga.id=p.Google_Account_id;
 
---2. 3 zapytania grupujące,
+
 --a)ile filmów ma każdy kanał (group by Channel_id z tabeli Video) - jest kolumna num of films w Channel ale żeby było grupujące, udaję na chwile że nie ma tej kolumny (tak wiem, redundancja, gdy kleiłem ERD, nie pomyślałem o tym)
 SELECT ch.id,COUNT(v.Channel_id) as film_count from channel ch join Video v on v.Channel_id=ch.id group by ch.id;
 --b) średnia liczba subskrypcji dla kanałów z różną liczbą filmów (group by już normalnie przez zakresy num_of_films) - gdyby liczyć to bez num_of films oraz num_of_subscribtions to byłoby trochę gimnastyki
@@ -414,7 +402,7 @@ SELECT num_of_films, avg(num_of_subscribtions) from Channel group by num_of_film
 --select EXTRACT(YEAR FROM join_date) as yr, count(1) from Google_Account group by yr; 
 select EXTRACT(YEAR FROM join_date), count(1) from Google_Account group by EXTRACT(YEAR FROM join_date);
 
---3. 3 zapytania z podzapytaniami zwykłymi,
+
 --a) filmy, które mają maksymalną dostępną rozdzielczość równą 2160p (podzapytanie do Max_Resolution)
 SELECT * from Video where Max_resolution_id = (Select id from Max_resolution where max_resolution='2160p');
 --b)komentarze, które mają więcej niż średnią liczbę dislikes
@@ -422,7 +410,7 @@ Select * from "Comment" where dislikes > (Select AVG(dislikes) from "Comment");
 --c)kanały, które mają więcej filmów niż średnia wszystkich kanałów
 SELECT * from channel where num_of_films > (Select AVG(num_of_films) from Channel);
 
---4. 3 zapytania z podzapytaniami skorelowanymi. Za każde zapytanie 1 pkt. Łącznie 15 pkt.
+
 --a)filmy, które są dłuższe niż średnia długość filmów na różnych kanałach (skorelowane przez Channel_id)
 SELECT * from Video v  where (TO_NUMBER(SUBSTR(v."Length",1,2))*60+TO_NUMBER(SUBSTR(v."Length",4,2)) > (SELECT AVG(TO_NUMBER(SUBSTR(v2."Length",1,2))*60+TO_NUMBER(SUBSTR(v2."Length",4,2))) from Video v2 WHERE v2.Channel_id=v.Channel_id);
 --b) użytkownicy, którzy subskrybują więcej kanałów niż średnia użytkowników którzy założyli konto w tym samym roku
@@ -433,4 +421,4 @@ SELECT * from Google_Account ga1 where
 											GROUP BY ga2.id));
 																																																
 --c) komentarze, które mają więcej dislikes niż średnia w ich filmie (skorelowane przez Video_id)
-SELECT * from "Comment" c1 where c1.dislikes > (SELECT avg(c2.dislikes) from "comment" c2 where c1.Video_id=c2.Video_id);
+SELECT * from "Comment" c1 where c1.dislikes > (SELECT avg(c2.dislikes) from "Comment" c2 where c1.Video_id=c2.Video_id);
