@@ -116,7 +116,6 @@ BEGIN
 
         PRINT 'Dodano subskrypcje. Zaktualizowano statystyki dla ' + CAST(@AffectedChannelsCount AS VARCHAR) + ' kanałów.';
     END;
-    END;
 
     --Sprawdzenie czy to DELETE
     IF EXISTS (SELECT * FROM deleted) AND NOT EXISTS (SELECT * FROM inserted)
