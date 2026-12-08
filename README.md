@@ -20,7 +20,7 @@ Relational database schema (ERD) and SQL queries for a video-sharing platform in
 | File | Dialect / Scope | Description |
 | :--- | :--- | :--- |
 | `ERD.png` | Redgate Data Modeler | Visual representation of the relational schema |
-| `sql/01_ddl_dml_dql.sql` | ANSI SQL | Schema creation (DDL), sample dataset (DML), and analytical queries (DQL) |
+| `sql/01_ddl_dml_dql.sql` | Oracle SQL | Schema creation (DDL), sample dataset (DML), and analytical queries (DQL) |
 | `sql/02_tsql_mssql.sql` | T-SQL (MS SQL Server) | Stored procedures, triggers, and custom logic |
 | `sql/03_plsql_oracle.sql` | PL/SQL (Oracle) | Procedures, triggers, and cursors |
 
